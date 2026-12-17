@@ -1,16 +1,14 @@
 import { defaultOgImage } from "../seo";
 
 export const metadata = {
-  title: "Portfolio — Flotte chauffeur, SUV et sport Paris",
+  title: "AM Motion Cars — Portfolio",
   description:
-    "Découvrez le portfolio AM Motion Cars : véhicules avec chauffeur, SUV de prestige et sportives à Paris. Galerie de notre flotte premium.",
+    "Production photo automobile à Paris : 18 shootings — chauffeur, SUV et sport. Portfolio AM Motion Cars.",
   keywords: [
     "portfolio AM Motion Cars",
-    "flotte véhicule luxe Paris",
-    "chauffeur privé Paris portfolio",
-    "SUV luxe Paris",
-    "voiture sport location Paris",
-    "galerie conciergerie automobile Paris",
+    "production photo automobile Paris",
+    "shooting voiture luxe Paris",
+    "chauffeur SUV sport portfolio",
   ],
   robots: {
     index: false,
@@ -25,17 +23,17 @@ export const metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "AM Motion Cars",
-    title: "Portfolio | AM Motion Cars Paris",
+    title: "AM Motion Cars — Portfolio",
     description:
-      "Galerie de notre flotte : chauffeur, SUV et sport — conciergerie automobile premium à Paris.",
+      "Production photo automobile · 18 shootings · Paris — chauffeur, SUV et sport.",
     url: "/portfolio",
     images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio | AM Motion Cars Paris",
+    title: "AM Motion Cars — Portfolio",
     description:
-      "Chauffeur, SUV et sport — portfolio de la flotte AM Motion Cars à Paris.",
+      "Production photo automobile · 18 shootings · Paris.",
     images: [defaultOgImage.url],
   },
 };

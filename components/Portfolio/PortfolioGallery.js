@@ -1,273 +1,106 @@
 'use client';
 
-import { useMemo, useState } from "react";
-import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import {
+  FILTERS,
+  PORTFOLIO_PHOTO_COUNT,
+  PORTFOLIO_SHOOTING_COUNT,
+  PORTFOLIO_VEHICLES,
+} from "./portfolioData";
 
-const FILTERS = [
-  { id: "tous", label: "Tous" },
-  { id: "chauffeur", label: "Chauffeur" },
-  { id: "suv", label: "SUV" },
-  { id: "sport", label: "Sport" },
-];
-
-const MARQUES = [
-  { id: "mercedes", nom: "Mercedes" },
-  { id: "audi", nom: "Audi" },
-  { id: "bmw", nom: "BMW" },
-  { id: "porsche", nom: "Porsche" },
-  { id: "volkswagen", nom: "Volkswagen" },
-];
-
-const PORTFOLIO_ITEMS = [
-  // Chauffeur
-  {
-    id: "classe-s",
-    title: "Classe S",
-    marque: "mercedes",
-    category: "chauffeur",
-    categoryLabel: "Chauffeur",
-    description: "Berline de représentation pour transferts VIP et missions discrètes.",
-  },
-  {
-    id: "maybach",
-    title: "Maybach",
-    marque: "mercedes",
-    category: "chauffeur",
-    categoryLabel: "Chauffeur",
-    description: "Confort absolu pour les trajets corporate et aéroportuaires.",
-  },
-  {
-    id: "a8",
-    title: "A8",
-    marque: "audi",
-    category: "chauffeur",
-    categoryLabel: "Chauffeur",
-    description: "Berline premium pour une présence discrète et soignée.",
-  },
-  {
-    id: "serie-7",
-    title: "Série 7",
-    marque: "bmw",
-    category: "chauffeur",
-    categoryLabel: "Chauffeur",
-    description: "Élégance contemporaine pour une présence maîtrisée en ville.",
-  },
-  // SUV
-  {
-    id: "g63",
-    title: "G63 AMG",
-    marque: "mercedes",
-    category: "suv",
-    categoryLabel: "SUV",
-    description: "SUV iconique, stature affirmée pour événements et déplacements premium.",
-  },
-  {
-    id: "gle63",
-    title: "GLE 63 AMG",
-    marque: "mercedes",
-    category: "suv",
-    categoryLabel: "SUV",
-    description: "SUV de performance pour un usage urbain et périurbain.",
-  },
-  {
-    id: "rsq8",
-    title: "RS Q8",
-    marque: "audi",
-    category: "suv",
-    categoryLabel: "SUV",
-    description: "Puissance et stature pour une présence haute gamme.",
-  },
-  {
-    id: "x5m",
-    title: "X5 M",
-    marque: "bmw",
-    category: "suv",
-    categoryLabel: "SUV",
-    description: "Polyvalence sportive pour un usage urbain et périurbain.",
-  },
-  {
-    id: "cayenne",
-    title: "Cayenne",
-    marque: "porsche",
-    category: "suv",
-    categoryLabel: "SUV",
-    description: "SUV sportif, signature Porsche pour une allure affirmée.",
-  },
-  {
-    id: "touareg",
-    title: "Touareg",
-    marque: "volkswagen",
-    category: "suv",
-    categoryLabel: "SUV",
-    description: "SUV premium, confort et présence pour les trajets longue distance.",
-  },
-  // Sport
-  {
-    id: "a45s",
-    title: "A45 S",
-    marque: "mercedes",
-    category: "sport",
-    categoryLabel: "Sport",
-    description: "Compacte extrême, design affûté et sensations immédiates.",
-  },
-  {
-    id: "c63",
-    title: "C63 AMG",
-    marque: "mercedes",
-    category: "sport",
-    categoryLabel: "Sport",
-    description: "Berline sportive radicale pour une présence affirmée.",
-  },
-  {
-    id: "rs6",
-    title: "RS6 Performance",
-    marque: "audi",
-    category: "sport",
-    categoryLabel: "Sport",
-    description: "Break de performance pour une allure discrète et radicale.",
-  },
-  {
-    id: "rs3",
-    title: "RS3",
-    marque: "audi",
-    category: "sport",
-    categoryLabel: "Sport",
-    description: "Compacte sportive dans sa forme la plus aboutie.",
-  },
-  {
-    id: "m3",
-    title: "M3 Competition",
-    marque: "bmw",
-    category: "sport",
-    categoryLabel: "Sport",
-    description: "Berline sportive, précision et caractère M.",
-  },
-  {
-    id: "911",
-    title: "911",
-    marque: "porsche",
-    category: "sport",
-    categoryLabel: "Sport",
-    description: "Icône sportive pour les sorties d'exception.",
-  },
-  {
-    id: "golf-8r",
-    title: "Golf 8R",
-    marque: "volkswagen",
-    category: "sport",
-    categoryLabel: "Sport",
-    description: "Compacte iconique dans sa version la plus radicale.",
-  },
-];
-
-function PlaceholderMedia({ title }) {
+function PlaceholderSlot({ index, total, vehicleName }) {
   return (
     <div
-      className="relative overflow-hidden bg-[#0c0c0e]"
-      style={{ aspectRatio: "4/3" }}
-      aria-hidden="true"
+      className="relative overflow-hidden bg-[#0c0c0e] break-inside-avoid mb-2 md:mb-3"
+      style={{ aspectRatio: index % 3 === 0 ? "3/4" : "4/3" }}
+      aria-label={`${vehicleName}, photo ${index + 1}`}
     >
       <div
         className="absolute inset-0 opacity-70"
         style={{
           background:
-            "radial-gradient(ellipse at 30% 20%, rgba(201,178,139,0.12), transparent 55%), radial-gradient(ellipse at 80% 80%, rgba(255,255,255,0.04), transparent 50%), linear-gradient(160deg, #101012 0%, #080809 100%)",
+            "radial-gradient(ellipse at 30% 20%, rgba(201,178,139,0.1), transparent 55%), linear-gradient(160deg, #101012 0%, #080809 100%)",
         }}
       />
-      <div
-        className="absolute inset-0 opacity-[0.08]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.35) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
-        <span className="text-[9px] tracking-[0.35em] uppercase text-white/25">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center">
+        <span className="text-[9px] tracking-[0.3em] uppercase text-white/20">
           Photo à venir
         </span>
-        <span className="text-sm font-light tracking-wide text-white/45">{title}</span>
+        <span className="text-[10px] font-light tracking-wide text-white/30 tabular-nums">
+          {index + 1} / {total}
+        </span>
       </div>
     </div>
   );
 }
 
-function BrandSection({ marque, items }) {
-  if (items.length === 0) return null;
+function VehicleSection({ vehicle }) {
+  const slots = Array.from({ length: vehicle.photoCount }, (_, index) => index);
 
   return (
-    <div className="scroll-mt-20 mb-4 md:mb-8">
-      <div className="px-8 md:px-14 flex items-baseline gap-4 mt-10 mb-8 pb-4 border-b border-white/8">
-        <span className="text-[10px] tracking-[0.3em] uppercase text-white/25">Marque</span>
-        <h3 className="text-2xl font-light text-white tracking-wide">{marque.nom}</h3>
-        <span className="text-[10px] tracking-[0.2em] uppercase text-white/20 ml-auto tabular-nums">
-          {items.length} véhicule{items.length > 1 ? "s" : ""}
-        </span>
+    <section id={vehicle.id} className="scroll-mt-28 px-4 md:px-8 mb-16 md:mb-24">
+      <div className="text-center mb-8 md:mb-10">
+        <h3 className="text-2xl md:text-4xl font-light text-white tracking-wide mb-3">
+          {vehicle.name}
+        </h3>
+        <p className="text-sm font-light text-white/40 tracking-wide">
+          {vehicle.description}
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/8 border-t border-white/8">
-        {items.map((item) => (
-          <article
-            key={item.id}
-            className="group bg-[#050505] border-b border-white/8 sm:border-b-0"
-          >
-            <PlaceholderMedia title={`${marque.nom} ${item.title}`} />
-            <div className="px-6 md:px-8 py-7 flex flex-col gap-3 border-t border-white/8">
-              <span className="text-[9px] tracking-[0.3em] uppercase text-white/30">
-                {item.categoryLabel}
-              </span>
-              <h4 className="text-base font-light text-white tracking-wide">
-                {marque.nom} {item.title}
-              </h4>
-              <p className="text-sm font-light text-white/40 leading-relaxed">
-                {item.description}
-              </p>
-              <Link
-                href="/contact"
-                className="mt-2 text-[10px] tracking-[0.25em] uppercase text-white/30 group-hover:text-white/70 transition-colors border-b border-white/10 group-hover:border-white/30 pb-[2px] w-fit"
-              >
-                Réserver
-              </Link>
-            </div>
-          </article>
+      <div className="columns-2 md:columns-3 gap-2 md:gap-3 max-w-6xl mx-auto">
+        {slots.map((index) => (
+          <PlaceholderSlot
+            key={`${vehicle.id}-${index}`}
+            index={index}
+            total={vehicle.photoCount}
+            vehicleName={vehicle.name}
+          />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
 export default function PortfolioGallery() {
-  const [activeFilter, setActiveFilter] = useState("tous");
+  const [activeFilter, setActiveFilter] = useState("tout");
 
-  const filteredItems = useMemo(() => {
-    if (activeFilter === "tous") return PORTFOLIO_ITEMS;
-    return PORTFOLIO_ITEMS.filter((item) => item.category === activeFilter);
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("amc-cat2");
+      if (saved && FILTERS.some((filter) => filter.id === saved)) {
+        setActiveFilter(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const filteredVehicles = useMemo(() => {
+    if (activeFilter === "tout") return PORTFOLIO_VEHICLES;
+    return PORTFOLIO_VEHICLES.filter((vehicle) => vehicle.category === activeFilter);
   }, [activeFilter]);
 
-  const brandSections = useMemo(() => {
-    return MARQUES.map((marque) => ({
-      marque,
-      items: filteredItems.filter((item) => item.marque === marque.id),
-    })).filter((section) => section.items.length > 0);
-  }, [filteredItems]);
+  const handleFilter = (filterId) => {
+    setActiveFilter(filterId);
+    try {
+      window.localStorage.setItem("amc-cat2", filterId);
+    } catch {
+      // ignore storage errors
+    }
+    const bar = document.getElementById("portfolio-filters");
+    bar?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <section className="border-t border-white/8">
-      <div className="px-8 md:px-14 pt-16 md:pt-20 pb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-        <div>
-          <p className="text-[10px] tracking-[0.3em] uppercase text-white/30 mb-3">
-            Galerie
-          </p>
-          <h2 className="text-3xl md:text-4xl font-light text-white mb-3">
-            Notre portfolio
-          </h2>
-          <p className="text-sm font-light text-white/40 max-w-xl leading-relaxed">
-            Sélection de prestations et de véhicules — les visuels seront ajoutés prochainement.
-          </p>
-        </div>
-
+      <div
+        id="portfolio-filters"
+        className="sticky top-16 z-20 border-b border-white/8 backdrop-blur-md"
+        style={{ background: "rgba(5,5,5,0.88)" }}
+      >
         <div
-          className="flex flex-wrap gap-2 md:gap-3"
+          className="flex flex-wrap items-center justify-center gap-2 md:gap-4 px-4 py-4"
           role="tablist"
           aria-label="Filtrer le portfolio"
         >
@@ -279,11 +112,11 @@ export default function PortfolioGallery() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveFilter(filter.id)}
-                className={`px-4 py-2 text-[10px] tracking-[0.25em] uppercase border transition-colors duration-300 ${
+                onClick={() => handleFilter(filter.id)}
+                className={`px-3 py-2 text-[10px] md:text-[11px] tracking-[0.25em] uppercase transition-colors duration-300 ${
                   isActive
-                    ? "border-white/40 text-white bg-white/8"
-                    : "border-white/10 text-white/40 hover:text-white hover:border-white/25"
+                    ? "text-white border-b border-white"
+                    : "text-white/40 hover:text-white/70 border-b border-transparent"
                 }`}
               >
                 {filter.label}
@@ -293,31 +126,33 @@ export default function PortfolioGallery() {
         </div>
       </div>
 
-      <div className="px-8 md:px-14 pb-2">
+      <div className="px-4 md:px-8 pt-8 pb-4 text-center">
         <p className="text-[10px] tracking-[0.2em] uppercase text-white/25 tabular-nums">
-          {filteredItems.length} véhicule{filteredItems.length > 1 ? "s" : ""}
-          {brandSections.length > 0 && (
+          {filteredVehicles.length} shooting{filteredVehicles.length > 1 ? "s" : ""}
+          {" · "}
+          {filteredVehicles.reduce((sum, vehicle) => sum + vehicle.photoCount, 0)} photos
+          {activeFilter === "tout" && (
             <>
               {" · "}
-              {brandSections.length} marque{brandSections.length > 1 ? "s" : ""}
+              {PORTFOLIO_SHOOTING_COUNT}/{PORTFOLIO_PHOTO_COUNT} au total
             </>
           )}
         </p>
       </div>
 
-      {brandSections.length > 0 ? (
-        <div className="pb-10">
-          {brandSections.map(({ marque, items }) => (
-            <BrandSection key={marque.id} marque={marque} items={items} />
-          ))}
-        </div>
-      ) : (
-        <div className="px-8 md:px-14 py-20 border-t border-white/8">
-          <p className="text-sm font-light text-white/35 tracking-wide">
-            Aucun véhicule dans cette catégorie pour le moment.
-          </p>
-        </div>
-      )}
+      <div className="pt-6 pb-10">
+        {filteredVehicles.length > 0 ? (
+          filteredVehicles.map((vehicle) => (
+            <VehicleSection key={vehicle.id} vehicle={vehicle} />
+          ))
+        ) : (
+          <div className="px-8 py-20 text-center">
+            <p className="text-sm font-light text-white/35 tracking-wide">
+              Aucun shooting dans cette catégorie pour le moment.
+            </p>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

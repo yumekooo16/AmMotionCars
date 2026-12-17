@@ -13,9 +13,9 @@ export default function PortfolioPage() {
   const portfolioSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Portfolio AM Motion Cars",
+    name: "AM Motion Cars — Portfolio",
     description:
-      "Galerie de la flotte AM Motion Cars à Paris : véhicules avec chauffeur, SUV et sportives.",
+      "Production photo automobile à Paris : 18 shootings, chauffeur, SUV et sport — AM Motion Cars.",
     url: "https://www.ammotioncars.com/portfolio",
     about: {
       "@type": "Organization",
@@ -37,12 +37,10 @@ export default function PortfolioPage() {
       />
 
       <div className="sr-only">
-        <h2>Portfolio conciergerie automobile Paris</h2>
+        <h2>Portfolio production photo automobile Paris</h2>
         <p>
-          AM Motion Cars présente son portfolio de véhicules premium à Paris :
-          berlines avec chauffeur privé, SUV de prestige et sportives.
-          Conciergerie automobile, transferts VIP et location voiture luxe
-          en Île-de-France.
+          AM Motion Cars — production photo automobile et conciergerie.
+          18 shootings à Paris : chauffeur, SUV et sport.
         </p>
       </div>
 
@@ -50,21 +48,21 @@ export default function PortfolioPage() {
         <div className="absolute inset-0">
           <Image
             src="/image/ManRS6.jpeg"
-            alt="Portfolio AM Motion Cars — Flotte de prestige Paris"
+            alt="Mercedes Classe V VIP de nuit à La Défense — portfolio AM Motion Cars"
             fill
-            className="object-cover object-center"
+            className="object-cover object-center opacity-85"
             priority
             sizes="100vw"
             quality={85}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent" />
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 px-8 md:px-14 pb-14 md:pb-20">
-          <p className="text-[10px] tracking-[0.3em] uppercase text-white/40 mb-4">
+        <div className="absolute inset-0 flex flex-col items-center justify-end px-8 pb-16 md:pb-24 text-center">
+          <p className="text-[10px] tracking-[0.35em] uppercase text-white/45 mb-5">
             AM Motion Cars
           </p>
-          <h1 className="text-[11vw] md:text-[8vw] lg:text-[6.5vw] font-light leading-none tracking-tight text-white mb-5">
+          <h1 className="text-[14vw] md:text-[9vw] lg:text-[6.5vw] font-light leading-none tracking-tight text-white mb-6">
             Portfolio
           </h1>
           <p className="text-sm font-light text-white/45 tracking-wide">

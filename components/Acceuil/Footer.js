@@ -11,8 +11,21 @@ export default function Footer() {
   if (isPortfolio) {
     return (
       <footer className="bg-black text-white border-t border-white/10 mt-16">
-        <div className="max-w-6xl mx-auto px-6 py-8 text-center text-zinc-500 text-sm" suppressHydrationWarning>
-          <p>Realise par <span className="text-zinc-300">Wyatt</span> - Developpeur web freelance</p>
+        <div className="max-w-6xl mx-auto px-6 py-12 text-center" suppressHydrationWarning>
+          <a
+            href="https://www.instagram.com/ammotioncars/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-[11px] tracking-[0.35em] uppercase text-zinc-300 hover:text-white transition mb-5"
+          >
+            @AMMOTIONCARS
+          </a>
+          <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-500 mb-8 leading-relaxed">
+            AM Motion Cars · Production audiovisuelle · Conciergerie automobile · Paris
+          </p>
+          <p className="text-sm text-zinc-500">
+            Realise par <span className="text-zinc-300">Wyatt</span> - Developpeur web freelance
+          </p>
         </div>
       </footer>
     );
