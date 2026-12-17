@@ -10,69 +10,153 @@ const FILTERS = [
   { id: "sport", label: "Sport" },
 ];
 
+const MARQUES = [
+  { id: "mercedes", nom: "Mercedes" },
+  { id: "audi", nom: "Audi" },
+  { id: "bmw", nom: "BMW" },
+  { id: "porsche", nom: "Porsche" },
+  { id: "volkswagen", nom: "Volkswagen" },
+];
+
 const PORTFOLIO_ITEMS = [
+  // Chauffeur
   {
     id: "classe-s",
-    title: "Mercedes Classe S",
+    title: "Classe S",
+    marque: "mercedes",
     category: "chauffeur",
     categoryLabel: "Chauffeur",
     description: "Berline de représentation pour transferts VIP et missions discrètes.",
   },
   {
     id: "maybach",
-    title: "Mercedes Maybach",
+    title: "Maybach",
+    marque: "mercedes",
     category: "chauffeur",
     categoryLabel: "Chauffeur",
     description: "Confort absolu pour les trajets corporate et aéroportuaires.",
   },
   {
+    id: "a8",
+    title: "A8",
+    marque: "audi",
+    category: "chauffeur",
+    categoryLabel: "Chauffeur",
+    description: "Berline premium pour une présence discrète et soignée.",
+  },
+  {
     id: "serie-7",
-    title: "BMW Série 7",
+    title: "Série 7",
+    marque: "bmw",
     category: "chauffeur",
     categoryLabel: "Chauffeur",
     description: "Élégance contemporaine pour une présence maîtrisée en ville.",
   },
+  // SUV
   {
     id: "g63",
-    title: "Mercedes G63 AMG",
+    title: "G63 AMG",
+    marque: "mercedes",
     category: "suv",
     categoryLabel: "SUV",
     description: "SUV iconique, stature affirmée pour événements et déplacements premium.",
   },
   {
+    id: "gle63",
+    title: "GLE 63 AMG",
+    marque: "mercedes",
+    category: "suv",
+    categoryLabel: "SUV",
+    description: "SUV de performance pour un usage urbain et périurbain.",
+  },
+  {
     id: "rsq8",
-    title: "Audi RS Q8",
+    title: "RS Q8",
+    marque: "audi",
     category: "suv",
     categoryLabel: "SUV",
     description: "Puissance et stature pour une présence haute gamme.",
   },
   {
     id: "x5m",
-    title: "BMW X5 M",
+    title: "X5 M",
+    marque: "bmw",
     category: "suv",
     categoryLabel: "SUV",
     description: "Polyvalence sportive pour un usage urbain et périurbain.",
   },
   {
-    id: "rs6",
-    title: "Audi RS6 Performance",
-    category: "sport",
-    categoryLabel: "Sport",
-    description: "Break de performance pour une allure discrète et radicale.",
+    id: "cayenne",
+    title: "Cayenne",
+    marque: "porsche",
+    category: "suv",
+    categoryLabel: "SUV",
+    description: "SUV sportif, signature Porsche pour une allure affirmée.",
   },
   {
+    id: "touareg",
+    title: "Touareg",
+    marque: "volkswagen",
+    category: "suv",
+    categoryLabel: "SUV",
+    description: "SUV premium, confort et présence pour les trajets longue distance.",
+  },
+  // Sport
+  {
     id: "a45s",
-    title: "Mercedes A45 S",
+    title: "A45 S",
+    marque: "mercedes",
     category: "sport",
     categoryLabel: "Sport",
     description: "Compacte extrême, design affûté et sensations immédiates.",
   },
   {
+    id: "c63",
+    title: "C63 AMG",
+    marque: "mercedes",
+    category: "sport",
+    categoryLabel: "Sport",
+    description: "Berline sportive radicale pour une présence affirmée.",
+  },
+  {
+    id: "rs6",
+    title: "RS6 Performance",
+    marque: "audi",
+    category: "sport",
+    categoryLabel: "Sport",
+    description: "Break de performance pour une allure discrète et radicale.",
+  },
+  {
+    id: "rs3",
+    title: "RS3",
+    marque: "audi",
+    category: "sport",
+    categoryLabel: "Sport",
+    description: "Compacte sportive dans sa forme la plus aboutie.",
+  },
+  {
+    id: "m3",
+    title: "M3 Competition",
+    marque: "bmw",
+    category: "sport",
+    categoryLabel: "Sport",
+    description: "Berline sportive, précision et caractère M.",
+  },
+  {
     id: "911",
-    title: "Porsche 911",
+    title: "911",
+    marque: "porsche",
     category: "sport",
     categoryLabel: "Sport",
     description: "Icône sportive pour les sorties d'exception.",
+  },
+  {
+    id: "golf-8r",
+    title: "Golf 8R",
+    marque: "volkswagen",
+    category: "sport",
+    categoryLabel: "Sport",
+    description: "Compacte iconique dans sa version la plus radicale.",
   },
 ];
 
@@ -108,6 +192,50 @@ function PlaceholderMedia({ title }) {
   );
 }
 
+function BrandSection({ marque, items }) {
+  if (items.length === 0) return null;
+
+  return (
+    <div className="scroll-mt-20 mb-4 md:mb-8">
+      <div className="px-8 md:px-14 flex items-baseline gap-4 mt-10 mb-8 pb-4 border-b border-white/8">
+        <span className="text-[10px] tracking-[0.3em] uppercase text-white/25">Marque</span>
+        <h3 className="text-2xl font-light text-white tracking-wide">{marque.nom}</h3>
+        <span className="text-[10px] tracking-[0.2em] uppercase text-white/20 ml-auto tabular-nums">
+          {items.length} véhicule{items.length > 1 ? "s" : ""}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/8 border-t border-white/8">
+        {items.map((item) => (
+          <article
+            key={item.id}
+            className="group bg-[#050505] border-b border-white/8 sm:border-b-0"
+          >
+            <PlaceholderMedia title={`${marque.nom} ${item.title}`} />
+            <div className="px-6 md:px-8 py-7 flex flex-col gap-3 border-t border-white/8">
+              <span className="text-[9px] tracking-[0.3em] uppercase text-white/30">
+                {item.categoryLabel}
+              </span>
+              <h4 className="text-base font-light text-white tracking-wide">
+                {marque.nom} {item.title}
+              </h4>
+              <p className="text-sm font-light text-white/40 leading-relaxed">
+                {item.description}
+              </p>
+              <Link
+                href="/contact"
+                className="mt-2 text-[10px] tracking-[0.25em] uppercase text-white/30 group-hover:text-white/70 transition-colors border-b border-white/10 group-hover:border-white/30 pb-[2px] w-fit"
+              >
+                Réserver
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function PortfolioGallery() {
   const [activeFilter, setActiveFilter] = useState("tous");
 
@@ -115,6 +243,13 @@ export default function PortfolioGallery() {
     if (activeFilter === "tous") return PORTFOLIO_ITEMS;
     return PORTFOLIO_ITEMS.filter((item) => item.category === activeFilter);
   }, [activeFilter]);
+
+  const brandSections = useMemo(() => {
+    return MARQUES.map((marque) => ({
+      marque,
+      items: filteredItems.filter((item) => item.marque === marque.id),
+    })).filter((section) => section.items.length > 0);
+  }, [filteredItems]);
 
   return (
     <section className="border-t border-white/8">
@@ -158,38 +293,22 @@ export default function PortfolioGallery() {
         </div>
       </div>
 
-      <div className="px-8 md:px-14 pb-6">
+      <div className="px-8 md:px-14 pb-2">
         <p className="text-[10px] tracking-[0.2em] uppercase text-white/25 tabular-nums">
           {filteredItems.length} véhicule{filteredItems.length > 1 ? "s" : ""}
+          {brandSections.length > 0 && (
+            <>
+              {" · "}
+              {brandSections.length} marque{brandSections.length > 1 ? "s" : ""}
+            </>
+          )}
         </p>
       </div>
 
-      {filteredItems.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/8 border-t border-white/8">
-          {filteredItems.map((item) => (
-            <article
-              key={item.id}
-              className="group bg-[#050505] border-b border-white/8 sm:border-b-0"
-            >
-              <PlaceholderMedia title={item.title} />
-              <div className="px-6 md:px-8 py-7 flex flex-col gap-3 border-t border-white/8">
-                <span className="text-[9px] tracking-[0.3em] uppercase text-white/30">
-                  {item.categoryLabel}
-                </span>
-                <h3 className="text-base font-light text-white tracking-wide">
-                  {item.title}
-                </h3>
-                <p className="text-sm font-light text-white/40 leading-relaxed">
-                  {item.description}
-                </p>
-                <Link
-                  href="/contact"
-                  className="mt-2 text-[10px] tracking-[0.25em] uppercase text-white/30 group-hover:text-white/70 transition-colors border-b border-white/10 group-hover:border-white/30 pb-[2px] w-fit"
-                >
-                  Réserver
-                </Link>
-              </div>
-            </article>
+      {brandSections.length > 0 ? (
+        <div className="pb-10">
+          {brandSections.map(({ marque, items }) => (
+            <BrandSection key={marque.id} marque={marque} items={items} />
           ))}
         </div>
       ) : (
