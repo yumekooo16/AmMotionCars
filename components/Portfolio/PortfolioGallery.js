@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
 import {
@@ -11,6 +11,11 @@ import {
 } from "./portfolioData";
 
 const HEADER_OFFSET = 64;
+const TILE_GAP = 10;
+const TARGET_ROW_HEIGHT = 300;
+const MAX_ROW_HEIGHT = 400;
+const MAX_PHOTOS_PER_ROW_DESKTOP = 4;
+const MAX_PHOTOS_PER_ROW_MOBILE = 2;
 
 function readStoredFilter() {
   try {
@@ -22,41 +27,78 @@ function readStoredFilter() {
   return "tout";
 }
 
-function PlaceholderSlot({ index, total, vehicleName }) {
-  return (
-    <div
-      className="relative overflow-hidden bg-[#0c0c0e] break-inside-avoid mb-2 md:mb-3"
-      style={{ aspectRatio: index % 3 === 0 ? "3/4" : "4/3" }}
-      aria-label={`${vehicleName}, photo ${index + 1}`}
-    >
-      <div
-        className="absolute inset-0 opacity-70"
-        style={{
-          background:
-            "radial-gradient(ellipse at 30% 20%, rgba(201,178,139,0.1), transparent 55%), linear-gradient(160deg, #101012 0%, #080809 100%)",
-        }}
-      />
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center">
-        <span className="text-[9px] tracking-[0.3em] uppercase text-white/20">
-          Photo à venir
-        </span>
-        <span className="text-[10px] font-light tracking-wide text-white/30 tabular-nums">
-          {index + 1} / {total}
-        </span>
-      </div>
-    </div>
-  );
+/** Rangées justifiées : chaque ligne occupe 100% de la largeur, aucun trou. */
+function buildJustifiedRows(
+  photos,
+  containerWidth,
+  gap,
+  targetHeight,
+  maxHeight,
+  maxPerRow
+) {
+  if (!photos.length || containerWidth <= 0) return [];
+
+  const aspectOf = (photo) => photo.width / photo.height;
+  const rawRows = [];
+  let current = [];
+
+  photos.forEach((photo, index) => {
+    const next = [...current, { photo, index }];
+    const sumAspect = next.reduce((sum, item) => sum + aspectOf(item.photo), 0);
+    const gapsTotal = gap * (next.length - 1);
+    const rowHeightAtTarget = (containerWidth - gapsTotal) / sumAspect;
+    const tooMany = next.length > maxPerRow;
+    const tooShort = current.length > 0 && rowHeightAtTarget < targetHeight * 0.85;
+    if (tooMany || tooShort) {
+      rawRows.push(current);
+      current = [{ photo, index }];
+    } else {
+      current = next;
+    }
+  });
+  if (current.length) rawRows.push(current);
+
+  // Evite une dernière photo seule en bandeau trop cropé.
+  if (rawRows.length >= 2 && rawRows[rawRows.length - 1].length === 1) {
+    const orphan = rawRows.pop()[0];
+    rawRows[rawRows.length - 1].push(orphan);
+  }
+
+  return rawRows.map((row) => {
+    const aspects = row.map((item) => aspectOf(item.photo));
+    const sumAspect = aspects.reduce((sum, value) => sum + value, 0);
+    const gapsTotal = gap * (row.length - 1);
+    const available = containerWidth - gapsTotal;
+    let rowHeight = available / sumAspect;
+    if (rowHeight > maxHeight) rowHeight = maxHeight;
+    if (rowHeight < targetHeight * 0.72) rowHeight = targetHeight * 0.72;
+    const widths = aspects.map((aspect) => aspect * rowHeight);
+    const widthSum = widths.reduce((sum, value) => sum + value, 0);
+    const fix = available / widthSum;
+    return row.map((item, i) => ({
+      ...item,
+      displayWidth: widths[i] * fix,
+      displayHeight: rowHeight,
+    }));
+  });
 }
 
-function PortfolioPhoto({ photo, vehicleName, index, onOpen }) {
+function PortfolioPhoto({
+  photo,
+  vehicleName,
+  index,
+  onOpen,
+  displayWidth,
+  displayHeight,
+}) {
   const [loaded, setLoaded] = useState(false);
 
   return (
     <button
       type="button"
       onClick={() => onOpen(index)}
-      className="group relative block w-full break-inside-avoid mb-2 md:mb-3 overflow-hidden bg-[#1a1a1e] text-left"
-      style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+      className="group relative overflow-hidden bg-[#1a1a1e] text-left shrink-0"
+      style={{ width: displayWidth, height: displayHeight }}
       aria-label={`${vehicleName}, photo ${index + 1}`}
     >
       {!loaded && (
@@ -84,25 +126,70 @@ function PortfolioPhoto({ photo, vehicleName, index, onOpen }) {
 }
 
 function PhotoGrid({ vehicle, onOpen }) {
-  if (!vehicle.photos.length) {
-    return (
-      <div className="max-w-xl mx-auto">
-        <PlaceholderSlot index={0} total={1} vehicleName={vehicle.name} />
-      </div>
-    );
-  }
+  const photos = vehicle.photos;
+  const containerRef = useRef(null);
+  const [width, setWidth] = useState(0);
+
+  useLayoutEffect(() => {
+    const node = containerRef.current;
+    if (!node) return undefined;
+    const update = () => {
+      const next = Math.round(node.getBoundingClientRect().width);
+      setWidth((prev) => (prev === next ? prev : next));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(node);
+    return () => ro.disconnect();
+  }, []);
+
+  const isMobile = width > 0 && width < 640;
+  const targetHeight = isMobile ? 220 : TARGET_ROW_HEIGHT;
+  const maxHeight = isMobile ? 300 : MAX_ROW_HEIGHT;
+  const maxPerRow = isMobile ? MAX_PHOTOS_PER_ROW_MOBILE : MAX_PHOTOS_PER_ROW_DESKTOP;
+
+  const rows = useMemo(
+    () =>
+      buildJustifiedRows(
+        photos,
+        width,
+        TILE_GAP,
+        targetHeight,
+        maxHeight,
+        maxPerRow
+      ),
+    [photos, width, targetHeight, maxHeight, maxPerRow]
+  );
+
+  if (!photos.length) return null;
 
   return (
-    <div className="columns-2 md:columns-3 gap-2 md:gap-3 max-w-6xl mx-auto">
-      {vehicle.photos.map((photo, index) => (
-        <PortfolioPhoto
-          key={photo.src}
-          photo={photo}
-          vehicleName={vehicle.name}
-          index={index}
-          onOpen={(photoIndex) => onOpen(vehicle, photoIndex)}
-        />
-      ))}
+    <div ref={containerRef} className="max-w-6xl mx-auto">
+      {width > 0 ? (
+        <div className="flex flex-col" style={{ gap: TILE_GAP }}>
+          {rows.map((row) => (
+            <div
+              key={row.map((item) => item.photo.src).join("-")}
+              className="flex w-full"
+              style={{ gap: TILE_GAP, height: row[0]?.displayHeight }}
+            >
+              {row.map(({ photo, index, displayWidth, displayHeight }) => (
+                <PortfolioPhoto
+                  key={photo.src}
+                  photo={photo}
+                  vehicleName={vehicle.name}
+                  index={index}
+                  displayWidth={displayWidth}
+                  displayHeight={displayHeight}
+                  onOpen={(photoIndex) => onOpen(vehicle, photoIndex)}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="h-40 bg-[#0c0c0e]" aria-hidden="true" />
+      )}
     </div>
   );
 }
