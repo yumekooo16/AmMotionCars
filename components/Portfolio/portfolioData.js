@@ -19,7 +19,7 @@ export const PORTFOLIO_VEHICLES = [
     category: "chauffeur",
     name: "Mercedes Classe V VIP",
     description: "Finition Maybach · ciel étoilé",
-    photos: photoPaths("vclass", 3),
+    photos: photoPaths("vclass", 6),
   },
   {
     id: "s580",
