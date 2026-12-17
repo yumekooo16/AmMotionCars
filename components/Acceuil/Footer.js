@@ -23,6 +23,7 @@ export default function Footer() {
               <li><Link href="/services" className="hover:text-[#c9b28b] transition">Services</Link></li>
               <li><Link href="/nos-packs" className="hover:text-[#c9b28b] transition">Nos packs</Link></li>
               <li><Link href="/tarifs" className="hover:text-[#c9b28b] transition">Tarifs</Link></li>
+              <li><Link href="/portfolio" className="hover:text-[#c9b28b] transition">Portfolio</Link></li>
               <li><Link href="/evenements" className="hover:text-[#c9b28b] transition">Evenements</Link></li>
               <li><Link href="/a-propos" className="hover:text-[#c9b28b] transition">A propos</Link></li>
               <li><Link href="/contact" className="hover:text-[#c9b28b] transition">Contact</Link></li>
