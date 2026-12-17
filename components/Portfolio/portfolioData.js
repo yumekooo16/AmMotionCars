@@ -5,6 +5,13 @@ export const FILTERS = [
   { id: "sport", label: "Sport" },
 ];
 
+function photoPaths(folder, count) {
+  return Array.from({ length: count }, (_, index) => {
+    const n = String(index + 1).padStart(2, "0");
+    return `/portfolio/${folder}/${n}.jpg`;
+  });
+}
+
 /** Contenu retranscrit depuis le portfolio photo AM Motion Cars (18 shootings). */
 export const PORTFOLIO_VEHICLES = [
   {
@@ -12,132 +19,132 @@ export const PORTFOLIO_VEHICLES = [
     category: "chauffeur",
     name: "Mercedes Classe V VIP",
     description: "Finition Maybach · ciel étoilé",
-    photoCount: 9,
+    photos: [],
   },
   {
     id: "s580",
     category: "chauffeur",
     name: "Mercedes Classe S 580e",
     description: "Noir · berline exécutive",
-    photoCount: 5,
+    photos: [],
   },
   {
     id: "ghost",
     category: "chauffeur",
     name: "Rolls-Royce Ghost",
     description: "Bleu nuit & argent · intérieur crème",
-    photoCount: 4,
+    photos: [],
   },
   {
     id: "cullinan",
     category: "chauffeur",
     name: "Rolls-Royce Cullinan",
     description: "Gris · kit carrosserie & jantes noires",
-    photoCount: 8,
+    photos: [],
   },
   {
     id: "gls",
     category: "chauffeur",
     name: "Mercedes-AMG GLS 63",
     description: "Noir · intérieur cuir beige",
-    photoCount: 8,
+    photos: [],
   },
   {
     id: "g63",
     category: "suv",
     name: "Mercedes-AMG G63",
     description: "Gris mat · La Défense",
-    photoCount: 10,
+    photos: [],
   },
   {
     id: "brabus",
     category: "suv",
     name: "Brabus 800",
     description: "Gris · intérieur cuir orange",
-    photoCount: 20,
+    photos: [],
   },
   {
     id: "cayenne",
     category: "suv",
     name: "Porsche Cayenne S Coupé",
     description: "Noir · La Défense",
-    photoCount: 11,
+    photos: [],
   },
   {
     id: "m5",
     category: "sport",
     name: "BMW M5",
     description: "Gris foncé · La Défense",
-    photoCount: 14,
+    photos: [],
   },
   {
     id: "m3",
     category: "sport",
     name: "BMW M3 Competition",
     description: "Noir · intérieur cuir orange",
-    photoCount: 15,
+    photos: [],
   },
   {
     id: "m2",
     category: "sport",
     name: "BMW M2 Competition",
     description: "Noir · allée arborée",
-    photoCount: 5,
+    photos: [],
   },
   {
     id: "sl63",
     category: "sport",
     name: "Mercedes-AMG SL63",
     description: "Roadster gris · étriers jaunes",
-    photoCount: 12,
+    photos: [],
   },
   {
     id: "amggt",
     category: "sport",
     name: "Mercedes-AMG GT",
     description: "Bleu mat · forêt d'automne & La Défense",
-    photoCount: 13,
+    photos: [],
   },
   {
     id: "rs6",
     category: "sport",
     name: "Audi RS6 Avant",
     description: "Noir · roulage & statique",
-    photoCount: 9,
+    photos: [],
   },
   {
     id: "rs3",
     category: "sport",
     name: "Audi RS3 Sportback",
     description: "Noir · étriers rouges",
-    photoCount: 10,
+    photos: [],
   },
   {
     id: "golfduo",
     category: "sport",
     name: "Golf GTI & Golf R",
     description: "Le duo · piliers en V",
-    photoCount: 5,
+    photos: photoPaths("golfduo", 6),
   },
   {
     id: "golfr",
     category: "sport",
     name: "VW Golf R",
     description: "Noire · jantes bleues",
-    photoCount: 14,
+    photos: photoPaths("golfr", 6),
   },
   {
     id: "golfrblue",
     category: "sport",
     name: "VW Golf R bleue",
     description: "Lapiz Blue",
-    photoCount: 6,
+    photos: [],
   },
 ];
 
 export const PORTFOLIO_SHOOTING_COUNT = PORTFOLIO_VEHICLES.length;
 
 export const PORTFOLIO_PHOTO_COUNT = PORTFOLIO_VEHICLES.reduce(
-  (sum, vehicle) => sum + vehicle.photoCount,
+  (sum, vehicle) => sum + vehicle.photos.length,
   0
 );
