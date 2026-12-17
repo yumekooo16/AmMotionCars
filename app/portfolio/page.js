@@ -80,35 +80,6 @@ export default function PortfolioPage() {
       </section>
 
       <PortfolioGallery />
-
-      <section className="px-8 md:px-14 py-20 md:py-28 border-t border-white/8">
-        <div className="max-w-3xl">
-          <p className="text-[10px] tracking-[0.3em] uppercase text-white/30 mb-4">
-            Sur mesure
-          </p>
-          <h2 className="text-3xl md:text-4xl font-light text-white mb-5 leading-tight">
-            Une flotte adaptée à chaque mission
-          </h2>
-          <p className="text-sm font-light text-white/45 leading-relaxed mb-8 max-w-2xl">
-            Chauffeur privé, SUV ou sportive : chaque catégorie répond à un usage précis.
-            Contactez-nous pour composer la prestation adaptée à votre agenda.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/tarifs"
-              className="btn-secondary text-[11px] tracking-[0.2em] uppercase"
-            >
-              Notre flotte
-            </Link>
-            <Link
-              href="/contact"
-              className="btn-primary text-[11px] tracking-[0.2em] uppercase"
-            >
-              Demander un devis
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
