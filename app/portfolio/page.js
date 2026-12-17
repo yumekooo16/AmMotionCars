@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 
@@ -61,21 +60,16 @@ export default function PortfolioPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/30 to-transparent" />
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 px-8 md:px-14 pb-14 md:pb-20 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-          <div>
-            <p className="text-[10px] tracking-[0.3em] uppercase text-white/40 mb-4">
-              Conciergerie automobile · Paris
-            </p>
-            <h1 className="text-[11vw] md:text-[8vw] lg:text-[6.5vw] font-light leading-none tracking-tight text-white">
-              Portfolio
-            </h1>
-          </div>
-          <Link
-            href="/contact"
-            className="btn-primary self-start md:self-auto shrink-0 text-[11px] tracking-[0.2em] uppercase"
-          >
-            Réserver
-          </Link>
+        <div className="absolute bottom-0 left-0 right-0 px-8 md:px-14 pb-14 md:pb-20">
+          <p className="text-[10px] tracking-[0.3em] uppercase text-white/40 mb-4">
+            AM Motion Cars
+          </p>
+          <h1 className="text-[11vw] md:text-[8vw] lg:text-[6.5vw] font-light leading-none tracking-tight text-white mb-5">
+            Portfolio
+          </h1>
+          <p className="text-sm font-light text-white/45 tracking-wide">
+            Production photo automobile · 18 shootings · Paris
+          </p>
         </div>
       </section>
 
