@@ -89,7 +89,7 @@ export const PORTFOLIO_VEHICLES = [
     category: "sport",
     name: "BMW M2 Competition",
     description: "Noir · allée arborée",
-    photos: [],
+    photos: photoPaths("m2", 5),
   },
   {
     id: "sl63",
