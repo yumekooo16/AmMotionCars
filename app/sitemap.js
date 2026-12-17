@@ -8,7 +8,6 @@ const routes = [
   { pathname: "/services", changeFrequency: "monthly", priority: 0.9, file: "app/services/page.js" },
   { pathname: "/nos-packs", changeFrequency: "monthly", priority: 0.9, file: "app/nos-packs/page.js" },
   { pathname: "/tarifs", changeFrequency: "monthly", priority: 0.8, file: "app/tarifs/page.js" },
-  { pathname: "/portfolio", changeFrequency: "monthly", priority: 0.8, file: "app/portfolio/page.js" },
   { pathname: "/a-propos", changeFrequency: "monthly", priority: 0.8, file: "app/a-propos/page.js" },
   { pathname: "/contact", changeFrequency: "monthly", priority: 0.9, file: "app/contact/page.js" },
   { pathname: "/evenements", changeFrequency: "monthly", priority: 0.8, file: "app/evenements/page.js" },

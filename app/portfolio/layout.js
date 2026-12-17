@@ -12,6 +12,14 @@ export const metadata = {
     "voiture sport location Paris",
     "galerie conciergerie automobile Paris",
   ],
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
   alternates: { canonical: "/portfolio" },
   openGraph: {
     type: "website",
