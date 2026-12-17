@@ -48,7 +48,7 @@ export default function PortfolioPage() {
         <div className="absolute inset-0">
           <Image
             src="/image/ManRS6.jpeg"
-            alt="Mercedes Classe V VIP de nuit à La Défense — portfolio AM Motion Cars"
+            alt="Audi RS6 Avant — portfolio AM Motion Cars"
             fill
             className="object-cover object-center opacity-85"
             priority
