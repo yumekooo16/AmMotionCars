@@ -2,9 +2,12 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import NextImage from "next/image";
+import { usePathname } from "next/navigation";
 import MobileBurgerMenu from "@/components/Acceuil/MobileBurgerMenu";
 
 export default function Header() {
+  const pathname = usePathname();
+  const isPortfolio = pathname === "/portfolio";
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -16,7 +19,9 @@ export default function Header() {
 
   return (
     <header
-      className="w-screen h-16 flex items-center justify-between px-8 md:px-14 fixed top-0 z-30 border-b transition-colors duration-300 "
+      className={`w-screen h-16 flex items-center px-8 md:px-14 fixed top-0 z-30 border-b transition-colors duration-300 ${
+        isPortfolio ? "justify-center" : "justify-between"
+      }`}
       style={{
         background: scrolled ? "rgba(5,5,5,0.97)" : "rgba(5,5,5,0.5)",
         backdropFilter: "blur(20px)",
@@ -37,7 +42,7 @@ export default function Header() {
         />
       </Link>
 
-      <MobileBurgerMenu />
+      {!isPortfolio && <MobileBurgerMenu />}
     </header>
   );
 }
