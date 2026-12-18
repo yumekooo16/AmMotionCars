@@ -19,6 +19,8 @@ export const PORTFOLIO_VEHICLES = [
       { src: "/portfolio/vclass/04.jpg", width: 1066, height: 1600 },
       { src: "/portfolio/vclass/05.jpg", width: 1066, height: 1600 },
       { src: "/portfolio/vclass/06.jpg", width: 1066, height: 1600 },
+      { src: "/portfolio/vclass/07.jpg", width: 1600, height: 1066 },
+      { src: "/portfolio/vclass/08.jpg", width: 1066, height: 1600 },
     ],
   },
   {
@@ -196,6 +198,11 @@ export const PORTFOLIO_VEHICLES = [
       { src: "/portfolio/m2/03.jpg", width: 1067, height: 1600 },
       { src: "/portfolio/m2/04.jpg", width: 1067, height: 1600 },
       { src: "/portfolio/m2/05.jpg", width: 1067, height: 1600 },
+      { src: "/portfolio/m2/06.jpg", width: 1206, height: 1349 },
+      { src: "/portfolio/m2/07.jpg", width: 1206, height: 1313 },
+      { src: "/portfolio/m2/08.jpg", width: 1206, height: 1335 },
+      { src: "/portfolio/m2/09.jpg", width: 1206, height: 1325 },
+      { src: "/portfolio/m2/10.jpg", width: 1206, height: 1304 },
     ],
   },
   {
