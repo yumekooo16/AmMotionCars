@@ -222,7 +222,7 @@ export const PORTFOLIO_VEHICLES = [
     id: "amggt",
     category: "sport",
     name: "Mercedes-AMG GT",
-    description: "Bleu mat · forêt d'automne & La Défense",
+    description: "Bleu mat · forêt d'automne",
     photos: [
       { src: "/portfolio/amggt/01.jpg", width: 1067, height: 1600 },
       { src: "/portfolio/amggt/02.jpg", width: 1066, height: 1600 },
