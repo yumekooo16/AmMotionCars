@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import Image from "next/image";
 import {
   FILTERS,
   PORTFOLIO_PHOTO_COUNT,
@@ -83,6 +82,10 @@ function buildJustifiedRows(
   });
 }
 
+function protectImageEvent(event) {
+  event.preventDefault();
+}
+
 function PortfolioPhoto({
   photo,
   vehicleName,
@@ -97,7 +100,8 @@ function PortfolioPhoto({
     <button
       type="button"
       onClick={() => onOpen(index)}
-      className="group relative overflow-hidden bg-[#1a1a1e] text-left shrink-0"
+      onContextMenu={protectImageEvent}
+      className="group relative overflow-hidden bg-[#1a1a1e] text-left shrink-0 select-none"
       style={{ width: displayWidth, height: displayHeight }}
       aria-label={`${vehicleName}, photo ${index + 1}`}
     >
@@ -111,15 +115,23 @@ function PortfolioPhoto({
           aria-hidden="true"
         />
       )}
-      <Image
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
         src={photo.src}
         alt={`${vehicleName}, photo ${index + 1}`}
-        fill
-        className={`object-cover transition-opacity duration-300 group-hover:opacity-80 ${
+        draggable={false}
+        onDragStart={protectImageEvent}
+        onContextMenu={protectImageEvent}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80 ${
           loaded ? "opacity-100" : "opacity-0"
         }`}
-        sizes="(max-width: 768px) 50vw, 33vw"
         onLoad={() => setLoaded(true)}
+      />
+      <span
+        className="absolute inset-0 z-[1]"
+        aria-hidden="true"
+        onContextMenu={protectImageEvent}
+        onDragStart={protectImageEvent}
       />
     </button>
   );
@@ -259,19 +271,29 @@ function Lightbox({ vehicle, index, onClose, onPrev, onNext }) {
               aria-hidden="true"
             />
           )}
-          <Image
-            key={src}
-            src={src}
-            alt={`${vehicle.name}, photo ${index + 1}`}
-            width={photo.width}
-            height={photo.height}
-            className={`max-h-[78vh] max-w-[92vw] w-auto h-auto object-contain transition-opacity duration-200 ${
-              loaded ? "opacity-100" : "opacity-0"
-            }`}
-            sizes="92vw"
-            priority
-            onLoad={() => setLoaded(true)}
-          />
+          <div className="relative max-h-[78vh] max-w-[92vw]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={src}
+              src={src}
+              alt={`${vehicle.name}, photo ${index + 1}`}
+              width={photo.width}
+              height={photo.height}
+              draggable={false}
+              onDragStart={protectImageEvent}
+              onContextMenu={protectImageEvent}
+              className={`max-h-[78vh] max-w-[92vw] w-auto h-auto object-contain select-none transition-opacity duration-200 ${
+                loaded ? "opacity-100" : "opacity-0"
+              }`}
+              onLoad={() => setLoaded(true)}
+            />
+            <span
+              className="absolute inset-0 z-[1]"
+              aria-hidden="true"
+              onContextMenu={protectImageEvent}
+              onDragStart={protectImageEvent}
+            />
+          </div>
         </div>
       </div>
 
@@ -316,6 +338,30 @@ export default function PortfolioGallery() {
 
   useLayoutEffect(() => {
     setActiveFilter(readStoredFilter());
+  }, []);
+
+  useEffect(() => {
+    const block = (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest("img, [data-photo-protect]")) {
+        event.preventDefault();
+      }
+    };
+    const blockKeys = (event) => {
+      const key = event.key?.toLowerCase();
+      if ((event.ctrlKey || event.metaKey) && (key === "s" || key === "u")) {
+        event.preventDefault();
+      }
+    };
+    document.addEventListener("contextmenu", block);
+    document.addEventListener("dragstart", block);
+    document.addEventListener("keydown", blockKeys);
+    return () => {
+      document.removeEventListener("contextmenu", block);
+      document.removeEventListener("dragstart", block);
+      document.removeEventListener("keydown", blockKeys);
+    };
   }, []);
 
   const filteredVehicles = useMemo(() => {
@@ -385,7 +431,7 @@ export default function PortfolioGallery() {
   const displayFilter = activeFilter ?? "tout";
 
   return (
-    <section className="border-t border-white/8">
+    <section className="border-t border-white/8 select-none" data-photo-protect>
       <div id="portfolio-gallery-top" className="h-0 w-full" aria-hidden="true" />
       <div
         id="portfolio-filters"

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
+import ProtectPortfolio from "@/components/Portfolio/ProtectPortfolio";
 
 const PortfolioGallery = dynamic(
   () => import("@/components/Portfolio/PortfolioGallery"),
@@ -30,7 +31,7 @@ export default function PortfolioPage() {
   };
 
   return (
-    <div className="bg-[#050505]">
+    <ProtectPortfolio>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}
@@ -72,6 +73,6 @@ export default function PortfolioPage() {
       </section>
 
       <PortfolioGallery />
-    </div>
+    </ProtectPortfolio>
   );
 }

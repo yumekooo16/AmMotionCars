@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# generated watermarked portfolio copies
+/content/portfolio-web/
+
 # production
 /build
 

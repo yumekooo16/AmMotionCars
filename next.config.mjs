@@ -25,7 +25,11 @@ const nextConfig = {
 
   compress: true,
   productionBrowserSourceMaps: false,
-  serverExternalPackages: ['bcrypt'],
+  serverExternalPackages: ['bcrypt', 'sharp'],
+
+  outputFileTracingIncludes: {
+    '/api/portfolio-photo/[id]/[file]': ['./content/portfolio/**/*', './content/portfolio-web/**/*'],
+  },
 
   async headers() {
     return [
@@ -39,7 +43,16 @@ const nextConfig = {
         ],
       },
       {
-        source: '/:path*',
+        source: '/api/portfolio-photo/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'private, no-store',
+          },
+        ],
+      },
+      {
+        source: '/((?!api/portfolio-photo).*)',
         headers: [
           {
             key: 'Cache-Control',
